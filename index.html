@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<title>light</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    height: 100%;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    color: #2c2c2c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .wrap {
+    text-align: center;
+    user-select: none;
+  }
+  .clock {
+    font-size: clamp(48px, 14vw, 160px);
+    font-weight: 200;
+    letter-spacing: 0.05em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .date {
+    margin-top: 16px;
+    font-size: clamp(12px, 2vw, 18px);
+    letter-spacing: 0.3em;
+    color: #888;
+    text-transform: uppercase;
+  }
+  .dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #d66;
+    margin: 24px auto 0;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; transform: scale(1); }
+    50%      { opacity: 1;   transform: scale(1.3); }
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="clock" id="clock">--:--</div>
+    <div class="date" id="date"></div>
+    <div class="dot"></div>
+  </div>
+<script>
+  const pad = n => String(n).padStart(2, '0');
+  const weekdays = ['日','月','火','水','木','金','土'];
+  function tick() {
+    const d = new Date();
+    document.getElementById('clock').textContent =
+      pad(d.getHours()) + ':' + pad(d.getMinutes());
+    document.getElementById('date').textContent =
+      `${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())}  ${weekdays[d.getDay()]}`;
+  }
+  tick();
+  setInterval(tick, 1000);
+</script>
+</body>
+</html>
